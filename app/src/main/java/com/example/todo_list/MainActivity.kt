@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.todo_list.ui.feature.AddEditContent
 import com.example.todo_list.ui.feature.AddEditScreen
+import com.example.todo_list.ui.feature.LoginScreen
 import com.example.todo_list.ui.theme.ToDo_ListTheme
 
 class MainActivity : ComponentActivity() {
@@ -21,7 +22,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ToDo_ListTheme {
-                AddEditContent()
+                LoginScreen()
             }
 
         }
