@@ -324,13 +324,14 @@ fun TimeInputTextField(
     var showDialog by remember { mutableStateOf(false)}
 
     val now = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
-    val timePickerState = rememberTimePickerState(
+    val timePickerState: TimePickerState
+    timePickerState = rememberTimePickerState(
         initialHour = now.hour,
         initialMinute = now.minute,
         is24Hour = true,
     )
 
-        OutlinedTextField(
+    OutlinedTextField(
             value = selectedTime,
             onValueChange = { },
             modifier = modifier

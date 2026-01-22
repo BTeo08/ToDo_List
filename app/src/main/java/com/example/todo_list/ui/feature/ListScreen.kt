@@ -50,7 +50,7 @@ import com.example.todo_list.ui.theme.WhiteBlue
 
 @Composable
 fun ListScreen() {
-    
+    ListContent(toDos = emptyList())
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

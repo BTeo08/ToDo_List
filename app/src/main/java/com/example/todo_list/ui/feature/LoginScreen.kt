@@ -56,8 +56,8 @@ import com.example.todo_list.ui.theme.White
 import com.example.todo_list.ui.theme.WhiteBlue
 
 @Composable
-fun LoginScreen(modifier: Modifier = Modifier) {
-    
+fun LoginScreen() {
+    LoginContent()
 }
 
 @Composable
