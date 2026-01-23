@@ -18,17 +18,22 @@ import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.Icon
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardColors
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SecureTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldColors
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -44,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.todo_list.ui.theme.LightBlue
 import com.example.todo_list.ui.theme.ToDo_ListTheme
+import com.example.todo_list.ui.theme.White
 import com.example.todo_list.ui.theme.WhiteBlue
 
 @Composable
@@ -54,6 +60,8 @@ fun SignInScreen(modifier: Modifier = Modifier) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SignInContent() {
+
+    val sucsses = {}
 
     Scaffold(topBar = {
         CenterAlignedTopAppBar(
@@ -102,13 +110,26 @@ fun SignInContent() {
         Column(
             modifier = Modifier
                 .consumeWindowInsets(innerPadding)
-                .fillMaxSize()
-                .background(WhiteBlue),
+                .fillMaxSize(),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         )
         {
+            Row(){
+                Text(
+                    text = "Insira os dados abaixo para cadastrar novo usuário"
+                )
+            }
             CardCadastro()
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center
+            ){
+                Text(
+                    text = " 'Sucesso ou não'",
+                )
+            }
         }
 
     }
@@ -137,14 +158,17 @@ fun CardCadastro(modifier: Modifier = Modifier) {
                 .background(brush = gradient)
                 .fillMaxWidth()
                 .fillMaxSize()
-                .padding(16.dp)
+                .padding(16.dp),
+            contentAlignment = Alignment.Center
         ){
             Column(
+                verticalArrangement = Arrangement.Center
             ){
+
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(8.dp, 10.dp ),
+                        .padding(8.dp, 10.dp),
                     horizontalArrangement = Arrangement.Center
                 ){
                     TextField(
@@ -158,7 +182,12 @@ fun CardCadastro(modifier: Modifier = Modifier) {
                                     imageVector = Icons.Default.AccountCircle,
                                     contentDescription = "usuário",
                                     tint = LightBlue)
-                            }
+                            },
+                        colors = TextFieldDefaults.colors(
+                            focusedContainerColor = White,
+                            unfocusedContainerColor = White,
+
+                        )
 
                     )
                 }
@@ -179,7 +208,12 @@ fun CardCadastro(modifier: Modifier = Modifier) {
                                     imageVector = Icons.Default.Lock,
                                     contentDescription = "senha",
                                     tint = LightBlue)
-                            }
+                            },
+                        colors = TextFieldDefaults.colors(
+                            focusedContainerColor = White,
+                            unfocusedContainerColor = White,
+
+                            )
 
                     )
                 }
@@ -201,8 +235,29 @@ fun CardCadastro(modifier: Modifier = Modifier) {
                                     imageVector = Icons.Default.Lock,
                                     contentDescription = "confirmar senha",
                                     tint = LightBlue)
-                            }
+                            },
+                        colors = TextFieldDefaults.colors(
+                            focusedContainerColor = White,
+                            unfocusedContainerColor = White,
 
+                            )
+
+                    )
+                }
+
+                FilledTonalButton (
+                    onClick = {},
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(200.dp, 16.dp, 26.dp)
+                        .size(80.dp, 50.dp),
+                    colors = ButtonDefaults.filledTonalButtonColors(White)
+
+                ) {
+                    Text(
+                        text = "Salvar",
+                        color = LightBlue,
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
 
