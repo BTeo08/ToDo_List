@@ -22,6 +22,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
@@ -44,19 +47,37 @@ import com.example.todo_list.ui.components.TodoItem
 import com.example.todo_list.ui.theme.LightBlue
 import com.example.todo_list.ui.theme.White
 import com.example.todo_list.ui.theme.WhiteBlue
-
-
+import com.example.todo_list.ui.viewmodel.ToDoViewModel
+import com.example.todo_list.ui.viewmodel.AuthViewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 
 
 @Composable
-fun ListScreen() {
-    ListContent(toDos = emptyList())
+fun ListScreen(onSignOut: () -> Unit = {}) {
+    val authVm: AuthViewModel = hiltViewModel()
+    val authState by authVm.uiState.collectAsState()
+    val todoVm: ToDoViewModel = hiltViewModel()
+
+    LaunchedEffect(authState) {
+        if (authState is com.example.todo_list.ui.viewmodel.AuthUiState.Authenticated) {
+            val uid = (authState as com.example.todo_list.ui.viewmodel.AuthUiState.Authenticated).session.uid
+            todoVm.observeTodos(uid)
+        }
+    }
+
+    val todos by todoVm.todos.collectAsState()
+
+    ListContent(toDos = todos, onSignOut = {
+        authVm.signOut()
+        onSignOut()
+    })
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ListContent(
-    toDos: List<ToDo>
+    toDos: List<ToDo>,
+    onSignOut: () -> Unit = {}
 ) {
     Scaffold(
         topBar = {
@@ -86,7 +107,7 @@ fun ListContent(
                     }
                 },
                 actions = {
-                    IconButton(onClick = {}
+                    IconButton(onClick = onSignOut
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Menu,
