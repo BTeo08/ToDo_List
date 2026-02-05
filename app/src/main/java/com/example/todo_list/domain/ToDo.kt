@@ -7,6 +7,8 @@ data class ToDo(
     val id: String = "",
     val title: String = "",
     val description: String? = null,
+    val dateMillis: Long? = null, //novo
+    val timeMillis: Long? = null, //novo
     val isCompleted: Boolean = false,
     val ownerId: String = "",
     val createdAt: Long? = null,

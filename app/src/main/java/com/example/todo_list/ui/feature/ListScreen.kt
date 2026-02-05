@@ -53,7 +53,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 
 
 @Composable
-fun ListScreen(onSignOut: () -> Unit = {}) {
+fun ListScreen(
+    onSignOut: () -> Unit = {},
+    navigateToAddEditScreen: (id: Long?) -> Unit,
+) {
     val authVm: AuthViewModel = hiltViewModel()
     val authState by authVm.uiState.collectAsState()
     val todoVm: ToDoViewModel = hiltViewModel()
@@ -70,14 +73,18 @@ fun ListScreen(onSignOut: () -> Unit = {}) {
     ListContent(toDos = todos, onSignOut = {
         authVm.signOut()
         onSignOut()
-    })
+    },
+        onAddItenClick = navigateToAddEditScreen,
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ListContent(
     toDos: List<ToDo>,
-    onSignOut: () -> Unit = {}
+    onSignOut: () -> Unit = {},
+    onAddItenClick: (id: Long?) -> Unit,
+
 ) {
     Scaffold(
         topBar = {
@@ -123,7 +130,7 @@ fun ListContent(
         },
                 floatingActionButton = {
                     FloatingActionButton(
-                        onClick = {},
+                        onClick = {onAddItenClick(null)},
                         containerColor = WhiteBlue
                         )
                     {
@@ -162,7 +169,8 @@ fun ListContent(
 private fun ListContentPreview() {
     ToDo_ListTheme() {
         ListContent(
-            listOf(Teste, Teste2)
+            listOf(Teste, Teste2),
+            onAddItenClick ={}
         )
     }
 }

@@ -33,10 +33,14 @@ class FirebaseToDoRepository @Inject constructor(
                             val owner = doc.getString("ownerId") ?: ownerId
                             val createdAt = doc.getLong("createdAt")
                             val updatedAt = doc.getLong("updatedAt")
+                            val dateMillis = doc.getLong("dateMillis")     // ← NOVO
+                            val timeMillis = doc.getLong("timeMillis")     // ← NOVO
                             ToDo(
                                 id = id,
                                 title = title,
                                 description = description,
+                                dateMillis = dateMillis,                    // ← NOVO
+                                timeMillis = timeMillis,                    // ← NOVO
                                 isCompleted = isCompleted,
                                 ownerId = owner,
                                 createdAt = createdAt,
@@ -56,6 +60,8 @@ class FirebaseToDoRepository @Inject constructor(
         val data = mapOf(
             "title" to todo.title,
             "description" to todo.description,
+            "dateMillis" to todo.dateMillis,     // ← NOVO
+            "timeMillis" to todo.timeMillis,     // ← NOVO
             "isCompleted" to todo.isCompleted,
             "ownerId" to todo.ownerId,
             "createdAt" to (todo.createdAt ?: System.currentTimeMillis()),

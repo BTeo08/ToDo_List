@@ -8,11 +8,14 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import com.example.todo_list.ui.feature.AddEditScreen
 import com.example.todo_list.ui.feature.LoginScreen
 import com.example.todo_list.ui.feature.SignInScreen
 import com.example.todo_list.ui.feature.ListScreen
 import com.example.todo_list.ui.viewmodel.AuthViewModel
 import com.example.todo_list.ui.viewmodel.AuthUiState
+import kotlinx.serialization.Serializable
 
 object Routes {
     const val LOGIN = "login"
@@ -48,6 +51,9 @@ fun ToDoNavHost() {
     }
 
     val start = if (authState is AuthUiState.Authenticated) Routes.LIST else Routes.LOGIN
+    @Serializable
+    data class AddEditRoute(val id: Long? = null)
+
 
     NavHost(navController = navController, startDestination = start) {
         composable(Routes.LOGIN) {
@@ -63,7 +69,17 @@ fun ToDoNavHost() {
                 navController.navigate(Routes.LOGIN) {
                     popUpTo(Routes.LIST) { inclusive = true }
                 }
-            })
+            },
+                navigateToAddEditScreen = {id ->
+                    navController.navigate(AddEditRoute(id = id))
+
+                }
+            )
         }
+        composable<AddEditRoute>{backStackEntry ->
+            val adddEditRoute = backStackEntry.toRoute<AddEditRoute>()
+            AddEditScreen()
+        }
+
     }
 }
